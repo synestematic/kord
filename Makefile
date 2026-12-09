@@ -23,7 +23,6 @@ pyenv:
 update:
 	PYENV_VERSION="$(PKG)" pyenv exec python -m pip install -r requirements.txt
 
-
 get_version: setup.py
 	@$(eval VERSION := $(shell cat setup.py | grep version | cut -d'=' -f 2 | cut -d',' -f 1))
 
@@ -35,13 +34,13 @@ install: get_version ${DISTR_DIRS}
 	@echo "Installing ${PKG} ${VERSION}"
 	@PYENV_VERSION="$(PYENV)" pyenv exec python -m pip install --ignore-installed "dist/$(PKG)-$(VERSION)-py3-none-any.whl"
 
-
 clean:
 	-@for dir in ${DISTR_DIRS} ${CLEAN_DIRS} ; do \
 		[ -d "$${dir}" ] && rm -rf "$${dir}" && echo "Deleted dir:  $${dir}" ; \
 	done
 
-publish: build
+publish: dist
+	@echo "Uploading to PyPI "
 	@twine upload dist/*
 
 test:
