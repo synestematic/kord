@@ -1,4 +1,5 @@
 PKG = kord
+PYTHON_VERSION = 3.14.10
 
 DISTR_DIRS = dist \
 		build \
@@ -12,6 +13,15 @@ CLEAN_DIRS = kord/__pycache__ \
 		app/__pycache__
 
 default: build install clean
+
+pyenv:
+	pyenv install "${PYTHON_VERSION}" --skip-existing
+	pyenv virtualenv "${PYTHON_VERSION}" "${PKG}"  --force
+	$(MAKE) update
+
+update:
+	PYENV_VERSION="$(PKG)" pyenv exec python -m pip install -r requirements.txt
+
 
 get_version: setup.py
 	@$(eval VER := $(shell cat setup.py | grep version | cut -d'=' -f 2 | cut -d',' -f 1))
