@@ -45,11 +45,9 @@ publish: build
 	@twine upload dist/*
 
 test:
-	@(source ~/.pyenv/versions/"${PKG}"/bin/activate && \
-	python  test.py) || \
-	python3 test.py
+	@PYENV_VERSION=$(PKG) pyenv exec python test.py
 
 dev:
-	@(source ~/.pyenv/versions/"${PKG}"/bin/activate && \
-	python  dev.py) || \
-	python3 dev.py
+	@PYENV_VERSION=$(PKG) pyenv exec python dev.py
+
+
