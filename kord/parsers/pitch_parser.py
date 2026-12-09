@@ -49,8 +49,7 @@ class NotePitchParser:
         except ValueError:
             # probably an alt
             octave = NotePitch.DEFAULT_OCTAVE
-        finally:
-            return octave
+        return octave
 
 
     def _parse_alts(self):
