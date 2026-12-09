@@ -1,4 +1,5 @@
 PKG = kord
+PYENV = pypi
 PYTHON_VERSION = 3.14.10
 
 DISTR_DIRS = dist \
@@ -24,17 +25,16 @@ update:
 
 
 get_version: setup.py
-	@$(eval VER := $(shell cat setup.py | grep version | cut -d'=' -f 2 | cut -d',' -f 1))
+	@$(eval VERSION := $(shell cat setup.py | grep version | cut -d'=' -f 2 | cut -d',' -f 1))
 
 build: get_version setup.py ${PKG}
-	@python3 setup.py sdist bdist_wheel && echo "done building ${PKG} ${VER}, bye!" || exit
+	@echo "Building ${PKG} ${VERSION}..."
+	@PYENV_VERSION="$(PYENV)" pyenv exec python setup.py sdist bdist_wheel
 
 install: get_version ${DISTR_DIRS}
-	@echo "Installing ${PKG} ${VER}"
-	@cd dist && \
-	(source ~/.pyenv/versions/"${PKG}"/bin/activate && \
-	pip install --ignore-installed "${PKG}"-"${VER}"-py3-none-any.whl 2>/dev/null) || \
-	pip3 install --ignore-installed "${PKG}"-"${VER}"-py3-none-any.whl
+	@echo "Installing ${PKG} ${VERSION}"
+	@PYENV_VERSION="$(PYENV)" pyenv exec python -m pip install --ignore-installed "dist/$(PKG)-$(VERSION)-py3-none-any.whl"
+
 
 clean:
 	-@for dir in ${DISTR_DIRS} ${CLEAN_DIRS} ; do \
