@@ -177,7 +177,7 @@ class TonalKey:
 
     def validate(self):
         for note in self.invalid_root_notes():
-            if note ** self.root:
+            if note.same_note(self.root):
                 return False
         return True
 
@@ -469,7 +469,7 @@ class ChromaticScale(TonalKey):
         next_notes = [
             n for n in NotePitch.EnharmonicMatrix()[
                 self.root.enharmonic_row + spare_sts
-            ] if n ** self.root
+            ] if n.same_note(self.root)
         ]
 
         if not next_notes:

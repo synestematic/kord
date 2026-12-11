@@ -63,7 +63,7 @@ class NoteEqualityTest(unittest.TestCase):
 
     def testNotEnharmonic(self):
         for note_pair in self.DANGEROUS_NON_EQUALS:
-            assert not note_pair[0] >> note_pair[1], (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_note(note_pair[1], check_octave=True), (note_pair[0], note_pair[1])
             assert note_pair[0] - note_pair[1] != 0, (note_pair[0], note_pair[1])
 
 
@@ -75,8 +75,8 @@ class NoteEqualityTest(unittest.TestCase):
             assert note_pair[0] == note_pair[1], (note_pair[0], note_pair[1])
 
             # DO NOT PASS NOTE EQUALITY
-            assert not note_pair[0] >> note_pair[1], (note_pair[0], note_pair[1])
-            assert not note_pair[0] ** note_pair[1], (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_note(note_pair[1], check_octave=True), (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_note(note_pair[1]), (note_pair[0], note_pair[1])
 
             # CHECK DELTA_ST == 0
             assert not note_pair[0] < note_pair[1], (note_pair[0], note_pair[1])
@@ -86,16 +86,9 @@ class NoteEqualityTest(unittest.TestCase):
             assert note_pair[0] - note_pair[1] == 0, (note_pair[0], note_pair[1])
 
 
-    def testEnharmonicOperators(self):
-        ''' '''
-        print('Testing enharmonic operators')
-        assert C_SHARP_3 ** C_SHARP_5     # loosest equality
-        assert C_SHARP_3 == D_FLAT_3      # enhamonic notes
-        assert not D_FLAT_3 >> C_SHARP_3  # enh note
-        assert not C_SHARP_3 >> D_FLAT_3  # enh note
-
-        # ** same note, ignr oct
-        # == enhr note, same oct
-        # >> same note, same oct
-
-        # // enhr note, ignr oct   do I need to implement this operator ?
+    def testSameNote(self):
+        self.assertTrue(C_SHARP_3.same_note(C_SHARP_5))
+        self.assertFalse(C_SHARP_3.same_note(C_SHARP_5, check_octave=True))
+        self.assertTrue(C_SHARP_3.same_note(NotePitch('C', '#', 3), check_octave=True))
+        self.assertFalse(C_SHARP_3.same_note(D_FLAT_3))
+        self.assertFalse(C_SHARP_3.same_note(NotePitch('C', 3)))

@@ -119,11 +119,11 @@ class PluckedString:
             fret_value = ''
             if note:
 
-                note_fg = 'green' if note ** mode.root else 'magenta'
+                note_fg = 'green' if note.same_note(mode.root) else 'magenta'
 
                 if self.show_degrees:
                     for d in mode.allowed_degrees():
-                        if note ** mode[d]:
+                        if note.same_note(mode[d]):
                             fret_value = FString(
                                 '{} '.format(
                                     self._DEGREE_ICONS[d] if self.verbose != 0

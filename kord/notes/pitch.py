@@ -210,22 +210,15 @@ class NotePitch:
             return oct_interval + chr_interval + alt_interval
         raise TypeError(' - not supported with {}'.format(other.__class__))
 
-    def __pow__(self, other):
-        if self.__class__ == other.__class__:
-            if self.chr == other.chr:
-                if self.alt == other.alt:
-                    return True
-            return False
-        raise TypeError(' ** not supported with {}'.format(other.__class__))
-
-    def __rshift__(self, other):
-        if self.__class__ == other.__class__:
-            if self.chr == other.chr:
-                if self.alt == other.alt:
-                    if self.oct == other.oct:
-                        return True
-            return False
-        raise TypeError(' >> not supported with {}'.format(other.__class__))
+    def same_note(self, other, check_octave: bool = False) -> bool:
+        """Compare letter and accidental, optionally requiring the same octave."""
+        if type(self) is not type(other):
+            raise TypeError(f'same_note requires another {type(self).__name__}')
+        return (
+            self.chr == other.chr
+            and self.alt == other.alt
+            and (not check_octave or self.oct == other.oct)
+        )
 
     def __eq__(self, other):
         if other.__class__ == self.__class__:
@@ -296,6 +289,6 @@ class NotePitch:
     def matrix_coordinates(self):
         for row_index, row in enumerate( self.EnharmonicMatrix() ):
             for note_index, enharmonic_note in enumerate(row):
-                if self ** enharmonic_note:  # ignore oct
+                if self.same_note(enharmonic_note):  # ignore oct
                     return (row_index, note_index)
 
