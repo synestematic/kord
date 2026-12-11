@@ -80,7 +80,8 @@ kord.errors.InvalidOctave: 10
 
 ### Comparing NotePitch objects:
  
-The ```-   < >   <= >=   == !=   >>   ** ```  operators allow computation of semitone intervals between NotePitch instances and give insight into their enharmonic relationships. Let's take a quick look at each operator separately:
+Use subtraction to measure semitone intervals and comparison operators to compare sounding pitches. Use `same_note` to compare note spellings.
+
 
 #### `-` operator
 
@@ -120,32 +121,19 @@ While the concept is seemingly straightforward, special attention needs to be ta
 True
 ```
 
-The notes F♯⁵ and G♭⁵ are NOT the same but since their interval is a unison, the `==` comparison evaluates True. This might seem a bit counter-intuitive at first but you can still check for exact note matches with the use of 2 other operators.
+#### `same_note(other, check_octave=False)`
 
-#### `>>` `**` operators
+Two notes have the same spelling when their letters and accidentals match. Pass `check_octave=True` to compare their octaves as well.
 
-The power and right-shift operators allow you to compare Notes for equality based not on their intervals, but on their intrinsic `chr`, `alt`, `oct` properties. The strictest operator `>>` compares all 3 attributes for equality while the looser `**` ignores `oct`: 
-
-```
->>> ab1, ab5 = NotePitch('A', 'b', 1),  NotePitch('A', 'b', 5)
->>> ab1 == ab5
-False
->>> ab1 ** ab5
+```python
+>>> ab1, ab5 = NotePitch('A', 'b', 1), NotePitch('A', 'b', 5)
+>>> ab1.same_note(ab5)
 True
-```
-
-Notice `**` evaluates True since both instances are A flat notes, even when there is a wide interval between them.
-
-```
->>> ab1 >> ab5
+>>> ab1.same_note(ab5, check_octave=True)
 False
->>> ab1.oct = 5
->>> ab1 >> ab5
-True
+>>> ab5.same_note(NotePitch('G', '#', 5))
+False
 ```
-
-For the `>>` operator to evaluate True, the octaves of the notes must match as well.
-
 
 <hr/>
 
