@@ -173,7 +173,7 @@ class NotePitch:
             except:
                 raise InvalidOctave(args[1])
 
-        if self.oct > self.MAXIMUM_OCTAVE:
+        if self.oct > self.MAXIMUM_OCTAVE or self.oct < 0:
             raise InvalidOctave(self.oct)
 
 
