@@ -69,7 +69,7 @@ class Chord(TonalKey):
         scales_found = []
         for n in cls.parent_scale.valid_root_notes():
             scale = cls.parent_scale(*n)
-            if scale[cls.parent_scale_degree].same_note(match_note):
+            if scale[cls.parent_scale_degree].same_note(match_note, strict_octave=False):
                 scales_found.append(scale)
 
         assert len(scales_found) <= 1

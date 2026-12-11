@@ -60,7 +60,7 @@ class NonThirdChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('g5').parse(), PowerChord)
 
     def testPowerChordRoots(self):
-        assert ChordParser('F5').parse().root.same_note(F_3)
+        assert ChordParser('F5').parse().root.same_note(F_3, strict_octave=False)
 
 
     def testSuspended4ChordClasses(self):
@@ -68,8 +68,8 @@ class NonThirdChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Fsus').parse(), Suspended4Chord)
 
     def testSuspended4ChordRoots(self):
-        assert ChordParser('G𝄫sus4').parse().root.same_note(G_DOUBLE_FLAT_3)
-        assert ChordParser('gbbsus').parse().root.same_note(G_DOUBLE_FLAT_3)
+        assert ChordParser('G𝄫sus4').parse().root.same_note(G_DOUBLE_FLAT_3, strict_octave=False)
+        assert ChordParser('gbbsus').parse().root.same_note(G_DOUBLE_FLAT_3, strict_octave=False)
 
 
     def testSuspended2ChordClasses(self):
@@ -77,8 +77,8 @@ class NonThirdChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Esus9').parse(), Suspended2Chord)
 
     def testSuspended4ChordRoots(self):
-        assert ChordParser('G##sus2').parse().root.same_note(G_DOUBLE_SHARP_3)
-        assert ChordParser('g𝄪sus9').parse().root.same_note(G_DOUBLE_SHARP_3)
+        assert ChordParser('G##sus2').parse().root.same_note(G_DOUBLE_SHARP_3, strict_octave=False)
+        assert ChordParser('g𝄪sus9').parse().root.same_note(G_DOUBLE_SHARP_3, strict_octave=False)
 
 
 
@@ -91,14 +91,14 @@ class TriadChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Emajor').parse(), MajorTriad)
 
     def testMajorTriadRoots(self):
-        assert ChordParser('C').parse().root.same_note(C_3)
-        assert ChordParser('Cmaj').parse().root.same_note(C_3)
-        assert ChordParser('Cmajor').parse().root.same_note(C_3)
+        assert ChordParser('C').parse().root.same_note(C_3, strict_octave=False)
+        assert ChordParser('Cmaj').parse().root.same_note(C_3, strict_octave=False)
+        assert ChordParser('Cmajor').parse().root.same_note(C_3, strict_octave=False)
 
     # def testMajorTriadBass(self):
-    #     assert ChordParser('C').parse().bass.same_note(C_3)
-    #     assert ChordParser('Cmaj').parse().bass.same_note(C_3)
-    #     assert ChordParser('Cmajor').parse().bass.same_note(C_3)
+    #     assert ChordParser('C').parse().bass.same_note(C_3, strict_octave=False)
+    #     assert ChordParser('Cmaj').parse().bass.same_note(C_3, strict_octave=False)
+    #     assert ChordParser('Cmajor').parse().bass.same_note(C_3, strict_octave=False)
 
 
     def testMinorTriadClasses(self):
@@ -107,9 +107,9 @@ class TriadChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Cminor').parse(), MinorTriad)
 
     def testMinorTriadRoots(self):
-        assert ChordParser('Emin').parse().root.same_note(E_3)
-        assert ChordParser('e-').parse().root.same_note(E_3)
-        assert ChordParser('Eminor').parse().root.same_note(E_3)
+        assert ChordParser('Emin').parse().root.same_note(E_3, strict_octave=False)
+        assert ChordParser('e-').parse().root.same_note(E_3, strict_octave=False)
+        assert ChordParser('Eminor').parse().root.same_note(E_3, strict_octave=False)
 
 
     def testAugTriadClasses(self):
@@ -117,8 +117,8 @@ class TriadChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Bbaugmented').parse(), AugmentedTriad)
 
     def testAugTriadRoots(self):
-        assert ChordParser('Aaug').parse().root.same_note(A_3)
-        assert ChordParser('Aaugmented').parse().root.same_note(A_3)
+        assert ChordParser('Aaug').parse().root.same_note(A_3, strict_octave=False)
+        assert ChordParser('Aaugmented').parse().root.same_note(A_3, strict_octave=False)
 
 
     def testDimTriadClasses(self):
@@ -126,9 +126,9 @@ class TriadChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Bbdiminished').parse(), DiminishedTriad)
 
     def testDimTriadRoots(self):
-        assert ChordParser('Ddim').parse().root.same_note(D_3)
-        assert ChordParser('Ddiminished').parse().root.same_note(D_3)
-        assert ChordParser('D dim').parse().root.same_note(D_3)
+        assert ChordParser('Ddim').parse().root.same_note(D_3, strict_octave=False)
+        assert ChordParser('Ddiminished').parse().root.same_note(D_3, strict_octave=False)
+        assert ChordParser('D dim').parse().root.same_note(D_3, strict_octave=False)
 
 
 class SixthChordsTest(unittest.TestCase):
@@ -138,8 +138,8 @@ class SixthChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Fadd6').parse(), MajorSixthChord)
 
     def testMajorSixthChordRoots(self):
-        assert ChordParser('Bb6').parse().root.same_note(B_FLAT_3)
-        assert ChordParser('B♭add6').parse().root.same_note(B_FLAT_3)
+        assert ChordParser('Bb6').parse().root.same_note(B_FLAT_3, strict_octave=False)
+        assert ChordParser('B♭add6').parse().root.same_note(B_FLAT_3, strict_octave=False)
 
 
     def testMinorSixthChordClasses(self):
@@ -147,8 +147,8 @@ class SixthChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Fmin6').parse(), MinorSixthChord)
 
     def testMinorSixthChordRoots(self):
-        assert ChordParser('A♯m6').parse().root.same_note(A_SHARP_3)
-        assert ChordParser('A#min6').parse().root.same_note(A_SHARP_3)
+        assert ChordParser('A♯m6').parse().root.same_note(A_SHARP_3, strict_octave=False)
+        assert ChordParser('A#min6').parse().root.same_note(A_SHARP_3, strict_octave=False)
 
 
 class SeventhChordsTest(unittest.TestCase):
@@ -160,10 +160,10 @@ class SeventhChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Dmajor7').parse(), MajorSeventhChord)
 
     def testMajorSeventhChordRoots(self):
-        assert ChordParser('Cmaj7').parse().root.same_note(C_3)
-        assert ChordParser('CM7').parse().root.same_note(C_3)
-        assert ChordParser('CΔ7').parse().root.same_note(C_3)
-        assert ChordParser('Cmajor7').parse().root.same_note(C_3)
+        assert ChordParser('Cmaj7').parse().root.same_note(C_3, strict_octave=False)
+        assert ChordParser('CM7').parse().root.same_note(C_3, strict_octave=False)
+        assert ChordParser('CΔ7').parse().root.same_note(C_3, strict_octave=False)
+        assert ChordParser('Cmajor7').parse().root.same_note(C_3, strict_octave=False)
 
 
     def testMinorSeventhChordClasses(self):
@@ -173,11 +173,11 @@ class SeventhChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Bbminor7').parse(), MinorSeventhChord)
 
     def testMinorSeventhChordRoots(self):
-        assert ChordParser('Amin7').parse().root.same_note(A_3)
-        assert ChordParser('Am7').parse().root.same_note(A_3)
-        assert ChordParser('A-7').parse().root.same_note(A_3)
-        assert ChordParser('Aminor7').parse().root.same_note(A_3)
-        assert ChordParser('A minor7').parse().root.same_note(A_3)
+        assert ChordParser('Amin7').parse().root.same_note(A_3, strict_octave=False)
+        assert ChordParser('Am7').parse().root.same_note(A_3, strict_octave=False)
+        assert ChordParser('A-7').parse().root.same_note(A_3, strict_octave=False)
+        assert ChordParser('Aminor7').parse().root.same_note(A_3, strict_octave=False)
+        assert ChordParser('A minor7').parse().root.same_note(A_3, strict_octave=False)
 
 
     def testDomSeventhChordClasses(self):
@@ -186,9 +186,9 @@ class SeventhChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Dbbdominant7').parse(), DominantSeventhChord)
 
     def testDomSeventhChordRoots(self):
-        assert ChordParser('C#7').parse().root.same_note(C_SHARP_3)
-        assert ChordParser('C♯dom7').parse().root.same_note(C_SHARP_3)
-        assert ChordParser('c#dominant7').parse().root.same_note(C_SHARP_3)
+        assert ChordParser('C#7').parse().root.same_note(C_SHARP_3, strict_octave=False)
+        assert ChordParser('C♯dom7').parse().root.same_note(C_SHARP_3, strict_octave=False)
+        assert ChordParser('c#dominant7').parse().root.same_note(C_SHARP_3, strict_octave=False)
 
 
     def testHalfDiminishedSeventhChordClasses(self):
@@ -199,11 +199,11 @@ class SeventhChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('fø7').parse(), HalfDiminishedSeventhChord)
 
     def testHalfDiminishedSeventhChordRoots(self):
-        assert ChordParser('ebm7b5').parse().root.same_note(E_FLAT_3)
-        assert ChordParser('E♭m7-5').parse().root.same_note(E_FLAT_3)
-        assert ChordParser('Ebmin7dim5').parse().root.same_note(E_FLAT_3)
-        assert ChordParser('Ebm7(b5)').parse().root.same_note(E_FLAT_3)
-        assert ChordParser('Ebø7').parse().root.same_note(E_FLAT_3)
+        assert ChordParser('ebm7b5').parse().root.same_note(E_FLAT_3, strict_octave=False)
+        assert ChordParser('E♭m7-5').parse().root.same_note(E_FLAT_3, strict_octave=False)
+        assert ChordParser('Ebmin7dim5').parse().root.same_note(E_FLAT_3, strict_octave=False)
+        assert ChordParser('Ebm7(b5)').parse().root.same_note(E_FLAT_3, strict_octave=False)
+        assert ChordParser('Ebø7').parse().root.same_note(E_FLAT_3, strict_octave=False)
 
 
     def testDiminishedSeventhChordClasses(self):
@@ -212,9 +212,9 @@ class SeventhChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Cdiminished7').parse(), DiminishedSeventhChord)
 
     def testDiminishedSeventhChordRoots(self):
-        assert ChordParser('Dbdim7').parse().root.same_note(D_FLAT_3)
-        assert ChordParser('Dbo7').parse().root.same_note(D_FLAT_3)
-        assert ChordParser('Dbdiminished7').parse().root.same_note(D_FLAT_3)
+        assert ChordParser('Dbdim7').parse().root.same_note(D_FLAT_3, strict_octave=False)
+        assert ChordParser('Dbo7').parse().root.same_note(D_FLAT_3, strict_octave=False)
+        assert ChordParser('Dbdiminished7').parse().root.same_note(D_FLAT_3, strict_octave=False)
 
 
 class Add9ChordsTest(unittest.TestCase):
@@ -224,8 +224,8 @@ class Add9ChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Aadd9').parse(), MajorAdd9Chord)
 
     def testMajorAdd9ChordRoots(self):
-        assert ChordParser('Dbadd9').parse().root.same_note(D_FLAT_3)
-        assert ChordParser('d♭Add9').parse().root.same_note(D_FLAT_3)
+        assert ChordParser('Dbadd9').parse().root.same_note(D_FLAT_3, strict_octave=False)
+        assert ChordParser('d♭Add9').parse().root.same_note(D_FLAT_3, strict_octave=False)
 
 
     def testMinorAdd9ChordClasses(self):
@@ -233,8 +233,8 @@ class Add9ChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('GmAdd9').parse(), MinorAdd9Chord)
 
     def testMinorAdd9ChordRoots(self):
-        assert ChordParser('Cbmadd9').parse().root.same_note(C_FLAT_3)
-        assert ChordParser('C♭mAdd9').parse().root.same_note(C_FLAT_3)
+        assert ChordParser('Cbmadd9').parse().root.same_note(C_FLAT_3, strict_octave=False)
+        assert ChordParser('C♭mAdd9').parse().root.same_note(C_FLAT_3, strict_octave=False)
 
 
     def testAugmentedAdd9ChordClasses(self):
@@ -242,8 +242,8 @@ class Add9ChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('D#augAdd9').parse(), AugmentedAdd9Chord)
 
     def testAugmentedAdd9ChordRoots(self):
-        assert ChordParser('E♯augadd9').parse().root.same_note(E_SHARP_3)
-        assert ChordParser('E#augAdd9').parse().root.same_note(E_SHARP_3)
+        assert ChordParser('E♯augadd9').parse().root.same_note(E_SHARP_3, strict_octave=False)
+        assert ChordParser('E#augAdd9').parse().root.same_note(E_SHARP_3, strict_octave=False)
 
 
     def testDiminishedAdd9ChordClasses(self):
@@ -251,8 +251,8 @@ class Add9ChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('F#dimAdd9').parse(), DiminishedAdd9Chord)
 
     def testDiminishedAdd9ChordRoots(self):
-        assert ChordParser('E♯dimadd9').parse().root.same_note(E_SHARP_3)
-        assert ChordParser('E#dimAdd9').parse().root.same_note(E_SHARP_3)
+        assert ChordParser('E♯dimadd9').parse().root.same_note(E_SHARP_3, strict_octave=False)
+        assert ChordParser('E#dimAdd9').parse().root.same_note(E_SHARP_3, strict_octave=False)
 
 
 class NinthChordsTest(unittest.TestCase):
@@ -263,9 +263,9 @@ class NinthChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Emajor9').parse(), MajorNinthChord)
 
     def testMajorNinthChordRoots(self):
-        assert ChordParser('Bbmaj7').parse().root.same_note(B_FLAT_3)
-        assert ChordParser('B♭M7').parse().root.same_note(B_FLAT_3)
-        assert ChordParser('b♭major7').parse().root.same_note(B_FLAT_3)
+        assert ChordParser('Bbmaj7').parse().root.same_note(B_FLAT_3, strict_octave=False)
+        assert ChordParser('B♭M7').parse().root.same_note(B_FLAT_3, strict_octave=False)
+        assert ChordParser('b♭major7').parse().root.same_note(B_FLAT_3, strict_octave=False)
 
 
     def testMinorNinthChordClasses(self):
@@ -275,11 +275,11 @@ class NinthChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Bminor9').parse(), MinorNinthChord)
 
     def testMinorNinthChordRoots(self):
-        assert ChordParser('A♯min9').parse().root.same_note(A_SHARP_3)
-        assert ChordParser('A#m9').parse().root.same_note(A_SHARP_3)
-        assert ChordParser('A#-9').parse().root.same_note(A_SHARP_3)
-        assert ChordParser('A♯minor9').parse().root.same_note(A_SHARP_3)
-        assert ChordParser('A# min9').parse().root.same_note(A_SHARP_3)
+        assert ChordParser('A♯min9').parse().root.same_note(A_SHARP_3, strict_octave=False)
+        assert ChordParser('A#m9').parse().root.same_note(A_SHARP_3, strict_octave=False)
+        assert ChordParser('A#-9').parse().root.same_note(A_SHARP_3, strict_octave=False)
+        assert ChordParser('A♯minor9').parse().root.same_note(A_SHARP_3, strict_octave=False)
+        assert ChordParser('A# min9').parse().root.same_note(A_SHARP_3, strict_octave=False)
 
 
     def testDomNinthChordClasses(self):
@@ -287,14 +287,14 @@ class NinthChordsTest(unittest.TestCase):
         assert isinstance(ChordParser('Bbdom9').parse(), DominantNinthChord)
 
     def testDomNinthChordRoots(self):
-        assert ChordParser('C#9').parse().root.same_note(C_SHARP_3)
-        assert ChordParser('C♯dom9').parse().root.same_note(C_SHARP_3)
+        assert ChordParser('C#9').parse().root.same_note(C_SHARP_3, strict_octave=False)
+        assert ChordParser('C♯dom9').parse().root.same_note(C_SHARP_3, strict_octave=False)
 
 
     def testDomMinNinthChordClasses(self):
         assert isinstance(ChordParser('E7b9').parse(), DominantMinorNinthChord)
 
     def testDomMinNinthChordRoots(self):
-        assert ChordParser('eb7b9').parse().root.same_note(E_FLAT_3)
+        assert ChordParser('eb7b9').parse().root.same_note(E_FLAT_3, strict_octave=False)
 
 

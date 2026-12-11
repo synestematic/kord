@@ -121,17 +121,17 @@ While the concept is seemingly straightforward, special attention needs to be ta
 True
 ```
 
-#### `same_note(other, check_octave=False)`
+#### `same_note(other, strict_octave=True)`
 
-Two notes have the same spelling when their letters and accidentals match. Pass `check_octave=True` to compare their octaves as well.
+Two notes have the same spelling when their letters and accidentals match. Octaves must also match by default. Pass `strict_octave=False` to ignore octave differences.
 
 ```python
 >>> ab1, ab5 = NotePitch('A', 'b', 1), NotePitch('A', 'b', 5)
->>> ab1.same_note(ab5)
+>>> ab1.same_note(ab5, strict_octave=False)
 True
->>> ab1.same_note(ab5, check_octave=True)
+>>> ab1.same_note(ab5, strict_octave=True)
 False
->>> ab5.same_note(NotePitch('G', '#', 5))
+>>> ab5.same_note(NotePitch('G', '#', 5), strict_octave=False)
 False
 ```
 
