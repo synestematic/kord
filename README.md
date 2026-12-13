@@ -80,7 +80,7 @@ kord.errors.InvalidOctave: 10
 
 ### Comparing NotePitch objects:
  
-Use subtraction to measure semitone intervals and comparison operators to compare sounding pitches. Use `same_note` to compare note spellings.
+Use subtraction to measure semitone intervals and comparison operators to compare sounding pitches. Use `same_spelling` to compare note spellings.
 
 
 #### `-` operator
@@ -121,17 +121,17 @@ While the concept is seemingly straightforward, special attention needs to be ta
 True
 ```
 
-#### `same_note(other, strict_octave=True)`
+#### `same_spelling(other, ignore_octave=False)`
 
-Two notes have the same spelling when their letters and accidentals match. Octaves must also match by default. Pass `strict_octave=False` to ignore octave differences.
+Two notes have the same spelling when their letters and accidentals match. Octaves must also match by default. Pass `ignore_octave=True` to ignore octave differences.
 
 ```python
 >>> ab1, ab5 = NotePitch('A', 'b', 1), NotePitch('A', 'b', 5)
->>> ab1.same_note(ab5, strict_octave=False)
+>>> ab1.same_spelling(ab5, ignore_octave=True)
 True
->>> ab1.same_note(ab5, strict_octave=True)
+>>> ab1.same_spelling(ab5, ignore_octave=False)
 False
->>> ab5.same_note(NotePitch('G', '#', 5), strict_octave=False)
+>>> ab5.same_spelling(NotePitch('G', '#', 5), ignore_octave=True)
 False
 ```
 
