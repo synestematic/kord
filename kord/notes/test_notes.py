@@ -20,15 +20,26 @@ __all__ = [
 class TestInvalidNotes(unittest.TestCase):
 
     def testInvalidChars(self):
-        self.assertRaises(
-            InvalidNote, lambda : NotePitch('Y')
-        )
-
+        with self.assertRaises(InvalidNote):
+            NotePitch('Y')
+ 
     def testInvalidAlteration(self):
         with self.assertRaises(InvalidAlteration):
             NotePitch('C', '###')
         with self.assertRaises(InvalidAlteration):
+            NotePitch('C', [])
+        with self.assertRaises(InvalidAlteration):
             NotePitch('C', 'bbb', 5)
+
+    def testInvalidOctaveType(self):
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', '4')
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', None)
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', True)
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', 4.5)
 
     def testMaxOctave(self):
         with self.assertRaises(InvalidOctave):
