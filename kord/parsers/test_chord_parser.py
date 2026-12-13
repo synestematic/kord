@@ -36,6 +36,11 @@ __all__ = [
 
 class ChordParserTest(unittest.TestCase):
 
+    def testInvalidSymbolType(self):
+        for symbol in (None, [], True, 4.5, b'C'):
+            with self.subTest(symbol=symbol):
+                self.assertRaises(InvalidChord, ChordParser, symbol)
+
     def testInvalidChords(self):
         self.assertRaises(InvalidChord, ChordParser('').parse)
         self.assertRaises(InvalidChord, ChordParser('#').parse)

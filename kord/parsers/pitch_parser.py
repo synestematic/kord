@@ -14,6 +14,9 @@ __all__ = [
 class NotePitchParser:
 
     def __init__(self, symbol):
+        if not isinstance(symbol, str):
+            raise InvalidNote(symbol)
+
         self.symbol = symbol
         self.reset()
 

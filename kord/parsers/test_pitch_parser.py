@@ -97,6 +97,11 @@ class NotePitchParserTest(unittest.TestCase):
     def setUp(self):
         print()
 
+    def testInvalidSymbolType(self):
+        for symbol in (None, [], True, 4.5, b'C'):
+            with self.subTest(symbol=symbol):
+                self.assertRaises(InvalidNote, NotePitchParser, symbol)
+
     def testChars(self):
         for symbol, expected in self.CHAR_WINS:
             parser = NotePitchParser(symbol)
