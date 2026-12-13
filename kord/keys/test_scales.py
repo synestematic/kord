@@ -11,8 +11,6 @@ from .scales import (
 from ..notes import NotePitch
 from ..notes.constants import *
 
-from ..errors import InvalidOctave
-
 __all__ = [
     'ScaleValidityTest',
     'ChromaticScalesTest',
@@ -749,12 +747,3 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
             if i == 2:
                 assert note, note
                 assert note.same_note(C_4, strict_octave=True), note
-
-
-    def testMaxOctave(self):
-        try:
-            note = NotePitch('C', NotePitch.MAXIMUM_OCTAVE + 1)
-        except InvalidOctave:
-            note = None
-        finally:
-            assert not note

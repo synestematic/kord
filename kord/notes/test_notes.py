@@ -9,7 +9,7 @@ from .constants import (
     D_DOUBLE_FLAT_4,
 )
 
-from ..errors import InvalidNote
+from ..errors import InvalidNote, InvalidOctave
 
 __all__ = [
     'TestInvalidNotes',
@@ -23,6 +23,10 @@ class TestInvalidNotes(unittest.TestCase):
         self.assertRaises(
             InvalidNote, lambda : NotePitch('Y')
         )
+
+    def testMaxOctave(self):
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', NotePitch.MAXIMUM_OCTAVE + 1)
 
 
 class NoteEqualityTest(unittest.TestCase):

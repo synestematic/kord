@@ -19,8 +19,6 @@ from ..notes.constants import (
     B_DOUBLE_FLAT_0, B_DOUBLE_FLAT_1,
 )
 
-from ..errors import InvalidNote, InvalidAlteration, InvalidOctave, InvalidChord
-
 __all__ = [
     'ChordTest',
 ]
