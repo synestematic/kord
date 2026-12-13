@@ -24,6 +24,12 @@ class TestInvalidNotes(unittest.TestCase):
             InvalidNote, lambda : NotePitch('Y')
         )
 
+    def testInvalidAlteration(self):
+        with self.assertRaises(InvalidAlteration):
+            NotePitch('C', '###')
+        with self.assertRaises(InvalidAlteration):
+            NotePitch('C', 'bbb', 5)
+
     def testMaxOctave(self):
         with self.assertRaises(InvalidOctave):
             NotePitch('C', NotePitch.MAXIMUM_OCTAVE + 1)
