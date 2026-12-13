@@ -13,7 +13,7 @@ CLEAN_DIRS = kord/__pycache__ \
 		kord/parsers/__pycache__ \
 		app/__pycache__
 
-default: build install clean
+default: build
 
 pyenv:
 	pyenv install "${PYTHON_VERSION}" --skip-existing
