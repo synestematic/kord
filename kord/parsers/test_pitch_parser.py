@@ -45,7 +45,7 @@ class NotePitchParserTest(unittest.TestCase):
 
     OCTAVE_WINS = [
         [ f'C{octave}', NotePitch('C', octave) ] for octave
-        in range(0, NotePitch.MAXIMUM_OCTAVE)
+        in range(0, NotePitch.MAXIMUM_OCTAVE+1)
     ]
 
     OCTAVE_FAILS = [
