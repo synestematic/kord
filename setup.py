@@ -28,15 +28,16 @@ setuptools.setup(
             ],
         ),
         ('fretboard/tunings', [
-            'app/tunings/banjo.json',
-            'app/tunings/bass.json',
-            'app/tunings/guitar.json',
-            'app/tunings/ronroco.json',
-            'app/tunings/ukulele.json',
+            'app/tunings/banjo.yaml',
+            'app/tunings/bass.yaml',
+            'app/tunings/guitar.yaml',
+            'app/tunings/ronroco.yaml',
+            'app/tunings/ukulele.yaml',
             ],
         ),
     ],
     install_requires=[
         'bestia==5.4',
+        'PyYAML==6.0.3',
     ],
 )
