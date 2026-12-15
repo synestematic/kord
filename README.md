@@ -280,8 +280,16 @@ The `--instrument` and `--tuning` options refer to the YAML files you will find 
 Each `.yaml` filename identifies the instrument. Each tuning lists the notes in string order, starting with the first string. For example, `ukulele.yaml` contains
 
 ```yaml
-standard: [A3, E3, C3, G3]
-lowG: [A3, E3, C3, G2]
+standard:
+  - A3
+  - E3
+  - C3
+  - G3
+lowG:
+  - A3
+  - E3
+  - C3
+  - G2
 ```
 
 The `--frets` option let's you choose how many frets to visualize, maximum value is 36. Default value will fill your terminal screen.

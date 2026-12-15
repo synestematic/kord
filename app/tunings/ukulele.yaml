@@ -1,2 +1,10 @@
-standard: [A3, E3, C3, G3]
-lowG: [A3, E3, C3, G2]
+standard:
+  - A3
+  - E3
+  - C3
+  - G3
+lowG:
+  - A3
+  - E3
+  - C3
+  - G2
