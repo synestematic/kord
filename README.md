@@ -248,7 +248,7 @@ None D¹ None E¹ F¹ None G¹ >>>
 
 A sample application `fretboard.py` comes built-in with `kord` and gives some insight into the possibilities of the framework. It displays a representation of your instrument's fretboard, tuned to your liking along with note patterns for any given mode (scale/chord) for any given root note. 
 
-If you installed via pip (as opposed to cloning this repo) installation path will depend on your system, it's usually something like `/usr/local/fretboard` or `~/.local/fretboard`. You will also find a `tunings` directory with some pre-defined instrument tunings in the form of .json files. Feel free to modify them or add your own and they should immediately become available to the run-time.
+If you installed via pip (as opposed to cloning this repo) installation path will depend on your system, it's usually something like `/usr/local/fretboard` or `~/.local/fretboard`. You will also find a `tunings` directory with some pre-defined instrument tunings in the form of .yaml files. Feel free to modify them or add your own and they should immediately become available to the run-time.
 
 ```
 $  python3 fretboard.py --help
@@ -266,7 +266,7 @@ optional arguments:
                       ionian, lydian, mixolydian, aeolian, dorian, phrygian, locrian, chromatic
   -c , --chord        maj, min, aug, dim, maj7, min7, 7, dim7, min7dim5, maj9, min9, 9
   -i , --instrument   banjo, guitar, ronroco, bass, ukulele
-  -t , --tuning       check .json files for available options
+  -t , --tuning       check .yaml files for available options
   -f , --frets        1, 2, .., 36
   -v , --verbosity    0, 1, 2
 ```
@@ -275,7 +275,22 @@ The only required parameter is the `root` note.
 
 The `--scale` and `--chord` options let you choose which note pattern to display for the selected root. They are mutually exclusive and the default value is `--chord maj` when left blank.
 
-The `--instrument` and `--tuning` options refer to the json files you will find in the tunings directory. Default values are `--instrument guitar   --tuning standard`.
+The `--instrument` and `--tuning` options refer to the YAML files you will find in the tunings directory. The defaults are `--instrument guitar --tuning standard`.
+
+Each `.yaml` filename identifies the instrument. Each tuning lists the notes in string order, starting with the first string. For example, `ukulele.yaml` contains
+
+```yaml
+standard:
+  - A3
+  - E3
+  - C3
+  - G3
+lowG:
+  - A3
+  - E3
+  - C3
+  - G2
+```
 
 The `--frets` option let's you choose how many frets to visualize, maximum value is 36. Default value will fill your terminal screen.
 
