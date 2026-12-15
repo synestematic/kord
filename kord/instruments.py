@@ -48,6 +48,7 @@ from bestia.output import Row, FString, echo, tty_cols
 
 from .keys.scales import ChromaticScale
 from .notes import NotePitch
+from .parsers.pitch_parser import NotePitchParser
 
 __all__ = [
     'PluckedStringInstrument',
@@ -253,7 +254,11 @@ class PluckedStringInstrument:
 
 
     def __init__(self, *notes):
-        self.strings = [ PluckedString(*n) for n in notes ]
+        self.strings = []
+        for note in notes:
+            if isinstance(note, str):
+                note = NotePitchParser(note).parse()
+            self.strings.append(PluckedString(*note))
 
 
     @property

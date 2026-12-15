@@ -5,7 +5,8 @@ this module is in charge of loading the data of the .json files in the tunings d
 import os
 import json
 
-from kord.notes import NotePitch
+from kord.errors import InvalidNote, InvalidAlteration, InvalidOctave
+from kord.parsers.pitch_parser import NotePitchParser
 
 JSON_DIR = '{}/tunings'.format( os.path.dirname(os.path.realpath(__file__)) )
 
@@ -30,18 +31,21 @@ def load_tuning_data():
             print('WARNING: {}.json is not valid json, ignoring file...'.format(instrument))
             continue
 
-        for tuning, strings_list in instrument_data.items():
-            for s, string in enumerate(strings_list):
+        tunings = {}
+        for tuning, symbols in instrument_data.items():
+            notes = []
+            for symbol in symbols:
                 try:
-                    # validates the note attributes
-                    instrument_data[tuning][s] = NotePitch(
-                        string[0], string[1:-1], string[-1]
-                    )
-                except:
+                    notes.append(NotePitchParser(symbol).parse())
+                except (InvalidNote, InvalidAlteration, InvalidOctave):
                     print(
-                        'WARNING: "{}" is not a valid note, ignoring {}.json "{}" tuning...'.format(string, instrument, tuning)
+                        f'WARNING: "{symbol}" is not a valid note, '
+                        f'ignoring {instrument}.json "{tuning}" tuning...'
                     )
+                    break
+            else:
+                tunings[tuning] = notes
 
-        data[instrument] = instrument_data
+        data[instrument] = tunings
 
     return data
