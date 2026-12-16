@@ -17,7 +17,7 @@ CLEAN_DIRS = kord/__pycache__ \
 		kord/parsers/__pycache__ \
 		app/__pycache__
 
-.PHONY: default help pyenv update update-runtime update-pypi build install clean publish test dev
+.PHONY: default help update-runtime update-pypi build install clean publish test dev
 
 default: build
 
@@ -32,9 +32,6 @@ help:
 	@echo "  make build           Build the source distribution and wheel (default)"
 	@echo "  make publish         Build and upload the current version to PyPI"
 	@echo "  make clean           Remove build outputs and Python caches"
-
-# Keep existing runtime setup commands working.
-pyenv update: update-runtime
 
 define ensure_env
 	@if ! pyenv prefix "$(1)" >/dev/null 2>&1; then \
