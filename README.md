@@ -5,7 +5,7 @@ the kord framework provides you with a simple api for creating music-based appli
 
 ## installation
 
-The only dependency for `kord` is the `bestia` package, my own library for creating command-line applications. Both are automatically installed with pip:
+Installing kord with pip also installs `PyYAML` and `bestia` (my own library for building TUI applications).
 
 ```
 $  python3 -m pip install kord
@@ -68,7 +68,7 @@ Traceback (most recent call last):
 kord.errors.InvalidAlteration: ###
 ```
 
-Similarly, the maximum octave value currently supported is 9.
+Similarly, supported octave values range from 0 to 9.
 
 ```
 >>> NotePitch('D', 10)
@@ -76,6 +76,13 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
   ...
 kord.errors.InvalidOctave: 10
+
+>>> NotePitch('D', -1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  ...
+kord.errors.InvalidOctave: -1
+
 ```
 
 ### Comparing NotePitch objects:
