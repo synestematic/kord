@@ -38,6 +38,9 @@ class ChordParser:
     BASS_NOTE_SEP = '/'
 
     def __init__(self, symbol):
+        if not isinstance(symbol, str):
+            raise InvalidChord(symbol)
+
         self.symbol = symbol.strip()
         self.reset()
 

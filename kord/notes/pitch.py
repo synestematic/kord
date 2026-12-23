@@ -147,33 +147,32 @@ class NotePitch:
         self.alt = ''
         self.oct = self.DEFAULT_OCTAVE
 
+        if not args: return  # no alteration or octave
+
         if len(args) > 2:
             raise InvalidNote('Too many arguments')
 
-        # with only 1 arg, decide if it's alt or oct
-        if len(args) == 1:
-            if args[0] in self._ALTS:
-                self.alt = args[0]
+        elif len(args) == 1:
+            if type(args[0]) is int:
+                self.oct = args[0]
             else:
-                try:
-                    self.oct = int(args[0])
-                except:
-                    raise InvalidNote(
-                        'Failed to parse argument: '.format(args[0])
-                    )
+                self.alt = args[0]
 
-        # with 2 args, order must be alt, oct
-        if len(args) == 2:
-            if args[0] not in self._ALTS:
-                raise InvalidAlteration(args[0])
+        elif len(args) == 2:
             self.alt = args[0]
+            self.oct = args[1]
 
-            try:
-                self.oct = int(args[1])
-            except:
-                raise InvalidOctave(args[1])
+        if (
+            type(self.alt) is not str or
+            self.alt not in self._ALTS
+        ):
+            raise InvalidAlteration(self.alt)
 
-        if self.oct > self.MAXIMUM_OCTAVE:
+        if (
+            type(self.oct) is not int or
+            self.oct > self.MAXIMUM_OCTAVE or
+            self.oct < 0
+        ):
             raise InvalidOctave(self.oct)
 
 
@@ -210,22 +209,15 @@ class NotePitch:
             return oct_interval + chr_interval + alt_interval
         raise TypeError(' - not supported with {}'.format(other.__class__))
 
-    def __pow__(self, other):
-        if self.__class__ == other.__class__:
-            if self.chr == other.chr:
-                if self.alt == other.alt:
-                    return True
-            return False
-        raise TypeError(' ** not supported with {}'.format(other.__class__))
-
-    def __rshift__(self, other):
-        if self.__class__ == other.__class__:
-            if self.chr == other.chr:
-                if self.alt == other.alt:
-                    if self.oct == other.oct:
-                        return True
-            return False
-        raise TypeError(' >> not supported with {}'.format(other.__class__))
+    def same_spelling(self, other, ignore_octave: bool = False) -> bool:
+        """Compare letter and accidental, checking the octave by default."""
+        if type(self) is not type(other):
+            raise TypeError(f'same_spelling requires another {type(self).__name__}')
+        return (
+            self.chr == other.chr
+            and self.alt == other.alt
+            and (ignore_octave or self.oct == other.oct)
+        )
 
     def __eq__(self, other):
         if other.__class__ == self.__class__:
@@ -296,6 +288,6 @@ class NotePitch:
     def matrix_coordinates(self):
         for row_index, row in enumerate( self.EnharmonicMatrix() ):
             for note_index, enharmonic_note in enumerate(row):
-                if self ** enharmonic_note:  # ignore oct
+                if self.same_spelling(enharmonic_note, ignore_octave=True):
                     return (row_index, note_index)
 

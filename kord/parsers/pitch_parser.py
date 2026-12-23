@@ -14,6 +14,9 @@ __all__ = [
 class NotePitchParser:
 
     def __init__(self, symbol):
+        if not isinstance(symbol, str):
+            raise InvalidNote(symbol)
+
         self.symbol = symbol
         self.reset()
 
@@ -49,8 +52,7 @@ class NotePitchParser:
         except ValueError:
             # probably an alt
             octave = NotePitch.DEFAULT_OCTAVE
-        finally:
-            return octave
+        return octave
 
 
     def _parse_alts(self):

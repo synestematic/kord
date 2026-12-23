@@ -11,8 +11,6 @@ from .scales import (
 from ..notes import NotePitch
 from ..notes.constants import *
 
-from ..errors import InvalidOctave
-
 __all__ = [
     'ScaleValidityTest',
     'ChromaticScalesTest',
@@ -137,85 +135,85 @@ class ChromaticScalesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> C_0, note
+                assert note.same_spelling(C_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> C_SHARP_0, note
+                assert note.same_spelling(C_SHARP_0, ignore_octave=False), note
             elif i == 3:
-                assert note >> D_0, note
+                assert note.same_spelling(D_0, ignore_octave=False), note
             elif i == 4:
-                assert note >> D_SHARP_0, note
+                assert note.same_spelling(D_SHARP_0, ignore_octave=False), note
             elif i == 5:
-                assert note >> E_0, note
+                assert note.same_spelling(E_0, ignore_octave=False), note
             elif i == 6:
-                assert note >> F_0, note
+                assert note.same_spelling(F_0, ignore_octave=False), note
             elif i == 7:
-                assert note >> F_SHARP_0, note
+                assert note.same_spelling(F_SHARP_0, ignore_octave=False), note
             elif i == 8:
-                assert note >> G_0, note
+                assert note.same_spelling(G_0, ignore_octave=False), note
             elif i == 9:
-                assert note >> G_SHARP_0, note
+                assert note.same_spelling(G_SHARP_0, ignore_octave=False), note
             elif i == 10:
-                assert note >> A_0, note
+                assert note.same_spelling(A_0, ignore_octave=False), note
             elif i == 11:
-                assert note >> A_SHARP_0, note
+                assert note.same_spelling(A_SHARP_0, ignore_octave=False), note
             elif i == 12:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 13:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
             elif i == 14:
-                assert note >> C_SHARP_1, note
+                assert note.same_spelling(C_SHARP_1, ignore_octave=False), note
             elif i == 15:
-                assert note >> D_1, note
+                assert note.same_spelling(D_1, ignore_octave=False), note
             elif i == 16:
-                assert note >> D_SHARP_1, note
+                assert note.same_spelling(D_SHARP_1, ignore_octave=False), note
             elif i == 17:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
             elif i == 18:
-                assert note >> F_1, note
+                assert note.same_spelling(F_1, ignore_octave=False), note
             elif i == 19:
-                assert note >> F_SHARP_1, note
+                assert note.same_spelling(F_SHARP_1, ignore_octave=False), note
             elif i == 20:
-                assert note >> G_1, note
+                assert note.same_spelling(G_1, ignore_octave=False), note
             elif i == 21:
-                assert note >> G_SHARP_1, note
+                assert note.same_spelling(G_SHARP_1, ignore_octave=False), note
             elif i == 22:
-                assert note >> A_1, note
+                assert note.same_spelling(A_1, ignore_octave=False), note
             elif i == 23:
-                assert note >> A_SHARP_1, note
+                assert note.same_spelling(A_SHARP_1, ignore_octave=False), note
             elif i == 24:
-                assert note >> B_1, note
+                assert note.same_spelling(B_1, ignore_octave=False), note
             elif i == 25:
-                assert note >> C_2, note
+                assert note.same_spelling(C_2, ignore_octave=False), note
             # ..............................
             elif i == 97:
-                assert note >> C_8, note
+                assert note.same_spelling(C_8, ignore_octave=False), note
             elif i == 98:
-                assert note >> C_SHARP_8, note
+                assert note.same_spelling(C_SHARP_8, ignore_octave=False), note
             elif i == 99:
-                assert note >> D_8, note
+                assert note.same_spelling(D_8, ignore_octave=False), note
             elif i == 100:
-                assert note >> D_SHARP_8, note
+                assert note.same_spelling(D_SHARP_8, ignore_octave=False), note
             elif i == 101:
-                assert note >> E_8, note
+                assert note.same_spelling(E_8, ignore_octave=False), note
             elif i == 102:
-                assert note >> F_8, note
+                assert note.same_spelling(F_8, ignore_octave=False), note
             elif i == 103:
-                assert note >> F_SHARP_8, note
+                assert note.same_spelling(F_SHARP_8, ignore_octave=False), note
             elif i == 104:
-                assert note >> G_8, note
+                assert note.same_spelling(G_8, ignore_octave=False), note
             elif i == 105:
-                assert note >> G_SHARP_8, note
+                assert note.same_spelling(G_SHARP_8, ignore_octave=False), note
             elif i == 106:
-                assert note >> A_8, note
+                assert note.same_spelling(A_8, ignore_octave=False), note
             elif i == 107:
-                assert note >> A_SHARP_8, note
+                assert note.same_spelling(A_SHARP_8, ignore_octave=False), note
             elif i == 108:
-                assert note >> B_8, note
+                assert note.same_spelling(B_8, ignore_octave=False), note
             elif i == 109:
-                assert note >> C_9, note
+                assert note.same_spelling(C_9, ignore_octave=False), note
             # ..............................
             elif i == 205:
-                assert note >> NotePitch('C', '', 17), note
+                assert note.same_spelling(NotePitch('C', '', 17), ignore_octave=False), note
 
 
     def testFSharpChromaticScaleGenerator(self):
@@ -231,46 +229,46 @@ class ChromaticScalesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> F_SHARP_0, note
+                assert note.same_spelling(F_SHARP_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> G_0, note
+                assert note.same_spelling(G_0, ignore_octave=False), note
             elif i == 3:
-                assert note >> G_SHARP_0, note
+                assert note.same_spelling(G_SHARP_0, ignore_octave=False), note
             elif i == 4:
-                assert note >> A_0, note
+                assert note.same_spelling(A_0, ignore_octave=False), note
             elif i == 5:
-                assert note >> A_SHARP_0, note
+                assert note.same_spelling(A_SHARP_0, ignore_octave=False), note
             elif i == 6:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 7:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
             elif i == 8:
-                assert note >> C_SHARP_1, note
+                assert note.same_spelling(C_SHARP_1, ignore_octave=False), note
             elif i == 9:
-                assert note >> D_1, note
+                assert note.same_spelling(D_1, ignore_octave=False), note
             elif i == 10:
-                assert note >> D_SHARP_1, note
+                assert note.same_spelling(D_SHARP_1, ignore_octave=False), note
             elif i == 11:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
             elif i == 12:
-                assert note >> F_1, note
+                assert note.same_spelling(F_1, ignore_octave=False), note
             elif i == 13:
-                assert note >> F_SHARP_1, note
+                assert note.same_spelling(F_SHARP_1, ignore_octave=False), note
             elif i == 14:
-                assert note >> G_1, note
+                assert note.same_spelling(G_1, ignore_octave=False), note
             elif i == 15:
-                assert note >> G_SHARP_1, note
+                assert note.same_spelling(G_SHARP_1, ignore_octave=False), note
             elif i == 16:
-                assert note >> A_1, note
+                assert note.same_spelling(A_1, ignore_octave=False), note
             elif i == 17:
-                assert note >> A_SHARP_1, note
+                assert note.same_spelling(A_SHARP_1, ignore_octave=False), note
             elif i == 18:
-                assert note >> B_1, note
+                assert note.same_spelling(B_1, ignore_octave=False), note
             elif i == 19:
-                assert note >> C_2, note
+                assert note.same_spelling(C_2, ignore_octave=False), note
             # ..............................
             elif i == 211:
-                assert note >> NotePitch('C', '', 18), note
+                assert note.same_spelling(NotePitch('C', '', 18), ignore_octave=False), note
 
 
     def testBFlatChromaticScaleGenerator(self):
@@ -286,38 +284,38 @@ class ChromaticScalesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> B_FLAT_0, note
+                assert note.same_spelling(B_FLAT_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 3:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
             elif i == 4:
-                assert note >> D_FLAT_1, note
+                assert note.same_spelling(D_FLAT_1, ignore_octave=False), note
             elif i == 5:
-                assert note >> D_1, note
+                assert note.same_spelling(D_1, ignore_octave=False), note
             elif i == 6:
-                assert note >> E_FLAT_1, note
+                assert note.same_spelling(E_FLAT_1, ignore_octave=False), note
             elif i == 7:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
             elif i == 8:
-                assert note >> F_1, note
+                assert note.same_spelling(F_1, ignore_octave=False), note
             elif i == 9:
-                assert note >> G_FLAT_1, note
+                assert note.same_spelling(G_FLAT_1, ignore_octave=False), note
             elif i == 10:
-                assert note >> G_1, note
+                assert note.same_spelling(G_1, ignore_octave=False), note
             elif i == 11:
-                assert note >> A_FLAT_1, note
+                assert note.same_spelling(A_FLAT_1, ignore_octave=False), note
             elif i == 12:
-                assert note >> A_1, note
+                assert note.same_spelling(A_1, ignore_octave=False), note
             elif i == 13:
-                assert note >> B_FLAT_1, note
+                assert note.same_spelling(B_FLAT_1, ignore_octave=False), note
             elif i == 14:
-                assert note >> B_1, note
+                assert note.same_spelling(B_1, ignore_octave=False), note
             elif i == 15:
-                assert note >> C_2, note
+                assert note.same_spelling(C_2, ignore_octave=False), note
             # ..............................
             elif i == 200:
-                assert note >> NotePitch('F', '', 17), note
+                assert note.same_spelling(NotePitch('F', '', 17), ignore_octave=False), note
 
 
 class MajorScalesExpectedNotesTest(unittest.TestCase):
@@ -347,52 +345,52 @@ class MajorScalesExpectedNotesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> C_0, note
+                assert note.same_spelling(C_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> D_0, note
+                assert note.same_spelling(D_0, ignore_octave=False), note
             elif i == 3:
-                assert note >> E_0, note
+                assert note.same_spelling(E_0, ignore_octave=False), note
             elif i == 4:
-                assert note >> F_0, note
+                assert note.same_spelling(F_0, ignore_octave=False), note
             elif i == 5:
-                assert note >> G_0, note
+                assert note.same_spelling(G_0, ignore_octave=False), note
             elif i == 6:
-                assert note >> A_0, note
+                assert note.same_spelling(A_0, ignore_octave=False), note
             elif i == 7:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 8:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
             elif i == 9:
-                assert note >> D_1, note
+                assert note.same_spelling(D_1, ignore_octave=False), note
             elif i == 10:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
             elif i == 11:
-                assert note >> F_1, note
+                assert note.same_spelling(F_1, ignore_octave=False), note
             elif i == 12:
-                assert note >> G_1, note
+                assert note.same_spelling(G_1, ignore_octave=False), note
             elif i == 13:
-                assert note >> A_1, note
+                assert note.same_spelling(A_1, ignore_octave=False), note
             elif i == 14:
-                assert note >> B_1, note
+                assert note.same_spelling(B_1, ignore_octave=False), note
             elif i == 15:
-                assert note >> C_2, note
+                assert note.same_spelling(C_2, ignore_octave=False), note
             # ..............................
             elif i == 64:
-                assert note >> C_9, note
+                assert note.same_spelling(C_9, ignore_octave=False), note
             elif i == 65:
-                assert note >> D_9, note
+                assert note.same_spelling(D_9, ignore_octave=False), note
             elif i == 66:
-                assert note >> E_9, note
+                assert note.same_spelling(E_9, ignore_octave=False), note
             elif i == 67:
-                assert note >> F_9, note
+                assert note.same_spelling(F_9, ignore_octave=False), note
             elif i == 68:
-                assert note >> G_9, note
+                assert note.same_spelling(G_9, ignore_octave=False), note
             elif i == 69:
-                assert note >> A_9, note
+                assert note.same_spelling(A_9, ignore_octave=False), note
             elif i == 70:
-                assert note >> B_9, note
+                assert note.same_spelling(B_9, ignore_octave=False), note
             elif i == 71:
-                assert note >> NotePitch('C', '', 10), note
+                assert note.same_spelling(NotePitch('C', '', 10), ignore_octave=False), note
 
 
     def testBMajorScaleGenerator(self):
@@ -408,42 +406,42 @@ class MajorScalesExpectedNotesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> C_SHARP_1, note
+                assert note.same_spelling(C_SHARP_1, ignore_octave=False), note
             elif i == 3:
-                assert note >> D_SHARP_1, note
+                assert note.same_spelling(D_SHARP_1, ignore_octave=False), note
             elif i == 4:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
             elif i == 5:
-                assert note >> F_SHARP_1, note
+                assert note.same_spelling(F_SHARP_1, ignore_octave=False), note
             elif i == 6:
-                assert note >> G_SHARP_1, note
+                assert note.same_spelling(G_SHARP_1, ignore_octave=False), note
             elif i == 7:
-                assert note >> A_SHARP_1, note
+                assert note.same_spelling(A_SHARP_1, ignore_octave=False), note
             elif i == 8:
-                assert note >> B_1, note
+                assert note.same_spelling(B_1, ignore_octave=False), note
             elif i == 9:
-                assert note >> C_SHARP_2, note
+                assert note.same_spelling(C_SHARP_2, ignore_octave=False), note
             elif i == 10:
-                assert note >> D_SHARP_2, note
+                assert note.same_spelling(D_SHARP_2, ignore_octave=False), note
             elif i == 11:
-                assert note >> E_2, note
+                assert note.same_spelling(E_2, ignore_octave=False), note
             elif i == 12:
-                assert note >> F_SHARP_2, note
+                assert note.same_spelling(F_SHARP_2, ignore_octave=False), note
             elif i == 13:
-                assert note >> G_SHARP_2, note
+                assert note.same_spelling(G_SHARP_2, ignore_octave=False), note
             elif i == 14:
-                assert note >> A_SHARP_2, note
+                assert note.same_spelling(A_SHARP_2, ignore_octave=False), note
             elif i == 15:
-                assert note >> B_2, note
+                assert note.same_spelling(B_2, ignore_octave=False), note
             elif i == 16:
-                assert note >> C_SHARP_3, note
+                assert note.same_spelling(C_SHARP_3, ignore_octave=False), note
             # ..............................
             elif i == 64:
-                assert note >> B_9, note
+                assert note.same_spelling(B_9, ignore_octave=False), note
             elif i == 65:
-                assert note >> NotePitch('C', '#', 10), note
+                assert note.same_spelling(NotePitch('C', '#', 10), ignore_octave=False), note
 
 
     def testDFlatMajorScaleGenerator(self):
@@ -459,52 +457,52 @@ class MajorScalesExpectedNotesTest(unittest.TestCase):
         ):
             i += 1
             if i == 1:
-                assert note >> D_FLAT_0, note
+                assert note.same_spelling(D_FLAT_0, ignore_octave=False), note
             elif i == 2:
-                assert note >> E_FLAT_0, note
+                assert note.same_spelling(E_FLAT_0, ignore_octave=False), note
             elif i == 3:
-                assert note >> F_0, note
+                assert note.same_spelling(F_0, ignore_octave=False), note
             elif i == 4:
-                assert note >> G_FLAT_0, note
+                assert note.same_spelling(G_FLAT_0, ignore_octave=False), note
             elif i == 5:
-                assert note >> A_FLAT_0, note
+                assert note.same_spelling(A_FLAT_0, ignore_octave=False), note
             elif i == 6:
-                assert note >> B_FLAT_0, note
+                assert note.same_spelling(B_FLAT_0, ignore_octave=False), note
             elif i == 7:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
             elif i == 8:
-                assert note >> D_FLAT_1, note
+                assert note.same_spelling(D_FLAT_1, ignore_octave=False), note
             elif i == 9:
-                assert note >> E_FLAT_1, note
+                assert note.same_spelling(E_FLAT_1, ignore_octave=False), note
             elif i == 10:
-                assert note >> F_1, note
+                assert note.same_spelling(F_1, ignore_octave=False), note
             elif i == 11:
-                assert note >> G_FLAT_1, note
+                assert note.same_spelling(G_FLAT_1, ignore_octave=False), note
             elif i == 12:
-                assert note >> A_FLAT_1, note
+                assert note.same_spelling(A_FLAT_1, ignore_octave=False), note
             elif i == 13:
-                assert note >> B_FLAT_1, note
+                assert note.same_spelling(B_FLAT_1, ignore_octave=False), note
             elif i == 14:
-                assert note >> C_2, note
+                assert note.same_spelling(C_2, ignore_octave=False), note
             elif i == 15:
-                assert note >> D_FLAT_2, note
+                assert note.same_spelling(D_FLAT_2, ignore_octave=False), note
             elif i == 16:
-                assert note >> E_FLAT_2, note
+                assert note.same_spelling(E_FLAT_2, ignore_octave=False), note
             # ..............................
             elif i == 64:
-                assert note >> D_FLAT_9, note
+                assert note.same_spelling(D_FLAT_9, ignore_octave=False), note
             elif i == 65:
-                assert note >> E_FLAT_9, note
+                assert note.same_spelling(E_FLAT_9, ignore_octave=False), note
             elif i == 66:
-                assert note >> F_9, note
+                assert note.same_spelling(F_9, ignore_octave=False), note
             elif i == 67:
-                assert note >> G_FLAT_9, note
+                assert note.same_spelling(G_FLAT_9, ignore_octave=False), note
             elif i == 68:
-                assert note >> A_FLAT_9, note
+                assert note.same_spelling(A_FLAT_9, ignore_octave=False), note
             elif i == 69:
-                assert note >> B_FLAT_9, note
+                assert note.same_spelling(B_FLAT_9, ignore_octave=False), note
             elif i == 70:
-                assert note >> NotePitch('C', '', 10), note
+                assert note.same_spelling(NotePitch('C', '', 10), ignore_octave=False), note
 
 
 class TonalScaleSpellMethodTest(unittest.TestCase):
@@ -552,7 +550,7 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
             for note in key._count_notes(
                 note_count=1, start_note=key[d], yield_all=True
             ):
-                assert note >> NotePitch(*key[d]), note
+                assert note.same_spelling(NotePitch(*key[d]), ignore_octave=False), note
 
 
     def testNonDiatonicStartNoteYieldNotes(self):
@@ -605,7 +603,7 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
                 note_count=1, start_note=non, yield_all=False
             ):
                 assert note != None, type(note)         # yield all=False ensures no Nones
-                assert note >> NotePitch(*exp), (note, exp)
+                assert note.same_spelling(NotePitch(*exp), ignore_octave=False), (note, exp)
 
 
     def testNonDiatonicStartNoteYieldAll(self):
@@ -658,7 +656,7 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
                 if note == None:
                     assert note == exp, (note, exp)
                 else:
-                    assert note >> exp, (note, exp)
+                    assert note.same_spelling(exp, ignore_octave=False), (note, exp)
 
                 break # test only first yielded value even if not a note
 
@@ -668,31 +666,31 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
             note_count=64, start_note=None, yield_all=True
         )):
             if i == 0:
-                assert note >> C_0, note
+                assert note.same_spelling(C_0, ignore_octave=False), note
             elif i == 1:
                 assert note == None
             elif i == 2:
-                assert note >> D_0, note
+                assert note.same_spelling(D_0, ignore_octave=False), note
             elif i == 3:
                 assert note == None
             elif i == 4:
-                assert note >> E_0, note
+                assert note.same_spelling(E_0, ignore_octave=False), note
             elif i == 5:
-                assert note >> F_0, note
+                assert note.same_spelling(F_0, ignore_octave=False), note
             elif i == 6:
                 assert note == None
             elif i == 7:
-                assert note >> G_0, note
+                assert note.same_spelling(G_0, ignore_octave=False), note
             elif i == 8:
                 assert note == None
             elif i == 9:
-                assert note >> A_0, note
+                assert note.same_spelling(A_0, ignore_octave=False), note
             elif i == 10:
                 assert note == None
             elif i == 11:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 12:
-                assert note >> C_1, note
+                assert note.same_spelling(C_1, ignore_octave=False), note
 
 
     def testChromaticNoneYields(self):
@@ -712,21 +710,21 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
         )):
             i += 1
             if i == 1:
-                assert note >> A_0, note
+                assert note.same_spelling(A_0, ignore_octave=False), note
             elif i == 2:
                 assert not note, note
             elif i == 3:
-                assert note >> B_0, note
+                assert note.same_spelling(B_0, ignore_octave=False), note
             elif i == 4:
                 assert not note, note
             elif i == 5:
-                assert note >> C_SHARP_1, note
+                assert note.same_spelling(C_SHARP_1, ignore_octave=False), note
             elif i == 6:
-                assert note >> D_1, note
+                assert note.same_spelling(D_1, ignore_octave=False), note
             elif i == 7:
                 assert not note, note
             elif i == 8:
-                assert note >> E_1, note
+                assert note.same_spelling(E_1, ignore_octave=False), note
 
 
 
@@ -748,13 +746,4 @@ class TonalScaleSpellMethodTest(unittest.TestCase):
                 assert not note, note
             if i == 2:
                 assert note, note
-                assert note >> C_4, note
-
-
-    def testMaxOctave(self):
-        try:
-            note = NotePitch('C', NotePitch.MAXIMUM_OCTAVE + 1)
-        except InvalidOctave:
-            note = None
-        finally:
-            assert not note
+                assert note.same_spelling(C_4, ignore_octave=False), note

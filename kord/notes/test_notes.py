@@ -9,7 +9,7 @@ from .constants import (
     D_DOUBLE_FLAT_4,
 )
 
-from ..errors import InvalidNote
+from ..errors import InvalidNote, InvalidAlteration, InvalidOctave
 
 __all__ = [
     'TestInvalidNotes',
@@ -20,9 +20,34 @@ __all__ = [
 class TestInvalidNotes(unittest.TestCase):
 
     def testInvalidChars(self):
-        self.assertRaises(
-            InvalidNote, lambda : NotePitch('Y')
-        )
+        with self.assertRaises(InvalidNote):
+            NotePitch('Y')
+ 
+    def testInvalidAlteration(self):
+        with self.assertRaises(InvalidAlteration):
+            NotePitch('C', '###')
+        with self.assertRaises(InvalidAlteration):
+            NotePitch('C', [])
+        with self.assertRaises(InvalidAlteration):
+            NotePitch('C', 'bbb', 5)
+
+    def testInvalidOctaveType(self):
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', '4')
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', None)
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', True)
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', '#', 4.5)
+
+    def testMaxOctave(self):
+        with self.assertRaises(InvalidOctave):
+            NotePitch('C', NotePitch.MAXIMUM_OCTAVE + 1)
+
+    def testMinOctave(self):
+        with self.assertRaises(InvalidOctave):
+            NotePitch('F', -1)
 
 
 class NoteEqualityTest(unittest.TestCase):
@@ -63,7 +88,7 @@ class NoteEqualityTest(unittest.TestCase):
 
     def testNotEnharmonic(self):
         for note_pair in self.DANGEROUS_NON_EQUALS:
-            assert not note_pair[0] >> note_pair[1], (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_spelling(note_pair[1], ignore_octave=False), (note_pair[0], note_pair[1])
             assert note_pair[0] - note_pair[1] != 0, (note_pair[0], note_pair[1])
 
 
@@ -75,8 +100,8 @@ class NoteEqualityTest(unittest.TestCase):
             assert note_pair[0] == note_pair[1], (note_pair[0], note_pair[1])
 
             # DO NOT PASS NOTE EQUALITY
-            assert not note_pair[0] >> note_pair[1], (note_pair[0], note_pair[1])
-            assert not note_pair[0] ** note_pair[1], (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_spelling(note_pair[1], ignore_octave=False), (note_pair[0], note_pair[1])
+            assert not note_pair[0].same_spelling(note_pair[1], ignore_octave=True), (note_pair[0], note_pair[1])
 
             # CHECK DELTA_ST == 0
             assert not note_pair[0] < note_pair[1], (note_pair[0], note_pair[1])
@@ -86,16 +111,10 @@ class NoteEqualityTest(unittest.TestCase):
             assert note_pair[0] - note_pair[1] == 0, (note_pair[0], note_pair[1])
 
 
-    def testEnharmonicOperators(self):
-        ''' '''
-        print('Testing enharmonic operators')
-        assert C_SHARP_3 ** C_SHARP_5     # loosest equality
-        assert C_SHARP_3 == D_FLAT_3      # enhamonic notes
-        assert not D_FLAT_3 >> C_SHARP_3  # enh note
-        assert not C_SHARP_3 >> D_FLAT_3  # enh note
-
-        # ** same note, ignr oct
-        # == enhr note, same oct
-        # >> same note, same oct
-
-        # // enhr note, ignr oct   do I need to implement this operator ?
+    def testSameSpelling(self):
+        self.assertFalse(C_SHARP_3.same_spelling(C_SHARP_5))
+        self.assertTrue(C_SHARP_3.same_spelling(C_SHARP_5, ignore_octave=True))
+        self.assertFalse(C_SHARP_3.same_spelling(C_SHARP_5, ignore_octave=False))
+        self.assertTrue(C_SHARP_3.same_spelling(NotePitch('C', '#', 3), ignore_octave=False))
+        self.assertFalse(C_SHARP_3.same_spelling(D_FLAT_3, ignore_octave=True))
+        self.assertFalse(C_SHARP_3.same_spelling(NotePitch('C', 3), ignore_octave=True))

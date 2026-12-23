@@ -46,6 +46,7 @@ https://www.unicode.org/charts/nameslist/n_2460.html
 
 from bestia.output import Row, FString, echo, tty_cols
 
+from ..parsers.pitch_parser import NotePitchParser
 from .string import InstrumentString
 
 __all__ = [
@@ -119,7 +120,11 @@ class PluckedStringInstrument:
 
 
     def __init__(self, *notes):
-        self.strings = [ InstrumentString(*n) for n in notes ]
+        self.strings = []
+        for note in notes:
+            if isinstance(note, str):
+                note = NotePitchParser(note).parse()
+            self.strings.append(InstrumentString(*note))
 
 
     @property
