@@ -9,6 +9,7 @@
 
 import unittest
 
+from app.test_fretboard import FretboardTest
 from app.test_tuner import TuningTest
 
 from kord.keys.test_scales import *
