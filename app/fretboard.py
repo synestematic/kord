@@ -166,7 +166,7 @@ def parse_arguments():
     )
 
     parser.add_argument(
-        '--ascii',
+        '-a', '--ascii',
         help='use plain ASCII notes and fretboard lines without color',
         action='store_true'
     )
