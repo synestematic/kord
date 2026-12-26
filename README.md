@@ -259,7 +259,7 @@ If you installed via pip (as opposed to cloning this repo) installation path wil
 
 ```
 $  python3 fretboard.py --help
-usage: fretboard.py [-h] [-d] [-s  | -c ] [-i] [-t] [-f] [-v] root
+usage: fretboard.py [-h] [-d] [-a] [-s  | -c ] [-i] [-t] [-f] [-v] root
 
 <<< Fretboard visualizer sample tool for the kord framework >>>
 
@@ -267,8 +267,9 @@ positional arguments:
   root                select key ROOT note
 
 optional arguments:
-  -h, --help          show this help message and exit
-  -d, --degrees       show degree numbers instead of note pitches
+  -h , --help         show this help message and exit
+  -d , --degrees      show degree numbers instead of note pitches
+  -a , --ascii        use plain ASCII notes and fretboard lines without color
   -s , --scale        major, minor, melodic_minor, harmonic_minor, major_pentatonic, minor_pentatonic,
                       ionian, lydian, mixolydian, aeolian, dorian, phrygian, locrian, chromatic
   -c , --chord        maj, min, aug, dim, maj7, min7, 7, dim7, min7dim5, maj9, min9, 9
@@ -305,6 +306,8 @@ The `--verbosity` option let's you choose how much information to see on-screen 
 
 The `--degrees` option let's you display degree numbers instead of notes. Default value is false.
 
+
+Use `--ascii` for a plain text fretboard without color. For example, `kord 'G#' -s major --ascii` displays `F##4` for F double sharp in octave 4. With `--degrees`, the root appears as `R`.
 
 ## screenshots
 

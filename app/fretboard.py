@@ -9,6 +9,12 @@ modify them or add your own and they will automaticaly become available at runti
 
 import sys
 import argparse
+from pathlib import Path
+
+# The checkout's exec symlink runs this script with app/ on sys.path.
+checkout = Path(__file__).resolve().parents[1]
+if (checkout / 'kord' / 'instruments' / 'ascii.py').is_file():
+    sys.path.insert(0, str(checkout))
 
 from kord.keys.scales import (
     MajorScale, MinorScale, MelodicMinorScale, HarmonicMinorScale,
@@ -33,7 +39,9 @@ from kord.keys.chords import (
 
 from kord.notes import NotePitch
 
-from kord.instruments import PluckedStringInstrument, max_frets_on_screen
+from kord.instruments import (
+    AsciiInstrument, PluckedStringInstrument, max_frets_on_screen
+)
 
 from kord.errors import InvalidInstrument, InvalidNote, InvalidAlteration
 
@@ -157,6 +165,12 @@ def parse_arguments():
         type=int,
     )
 
+    parser.add_argument(
+        '-a', '--ascii',
+        help='use plain ASCII notes and fretboard lines without color',
+        action='store_true'
+    )
+
     args = parser.parse_args()
 
     # some args require extra validation than what argparse can offer, let's do that here...
@@ -207,7 +221,7 @@ def print_mode(mode):
     )
     echo(mode, clr)
 
-def print_instrument(instrument, tuning):
+def print_instrument_title(instrument, tuning):
     clr = 'yellow'
     echo(instrument.title(), clr, 'underline', mode='raw')
     echo(': ', clr, mode='raw')
@@ -226,16 +240,22 @@ def run(args):
     if not key_mode.validate():
         print(
             '{} {} cannot be visualized'.format(
-                str(root)[:-1],
+                root.chr + root.alt if args.ascii else str(root)[:-1],
                 key_mode.name(),
             )
         )
         return -1
 
     if args.verbosity:
-        print_instrument(args.instrument, args.tuning)
+        if args.ascii:
+            title = f'{args.instrument.title()}: {args.tuning} tuning'
+            print(title.encode('ascii', 'replace').decode('ascii'))
+        else:
+            print_instrument_title(args.instrument, args.tuning)
 
-    instrument = PluckedStringInstrument(
+    instrument_class = AsciiInstrument if args.ascii else PluckedStringInstrument
+
+    instrument = instrument_class(
         * TUNINGS[args.instrument][args.tuning]
     )
 
@@ -247,7 +267,10 @@ def run(args):
     )
 
     if args.verbosity:
-        print_mode(key_mode)
+        if args.ascii:
+            print(f'{root.chr}{root.alt} {key_mode.name()}')
+        else:
+            print_mode(key_mode)
 
     return 0
 
