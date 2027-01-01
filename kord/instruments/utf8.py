@@ -193,7 +193,7 @@ class PluckedStringInstrument:
         echo(render)
 
 
-    def render_string(self, s, mode, frets=12, verbose=1, show_degrees=False):
+    def render_string(self, s, mode, frets=12, verbose=1, show_degrees=False, string_note_limit=0):
         string_n = FString(
             s,
             fg='cyan',
@@ -205,14 +205,15 @@ class PluckedStringInstrument:
         string.frets = frets
         string.verbose = verbose
         string.show_degrees = show_degrees
+        string.string_note_limit = string_note_limit
         echo(string_n + string)
 
 
-    def render_fretboard(self, mode=None, frets=12, verbose=1, show_degrees=False):
+    def render_fretboard(self, mode=None, frets=12, verbose=1, show_degrees=False, string_note_limit=0):
         self.render_inlays(frets, verbose)
         self.render_binding(frets, is_lower=False)
         for s, _ in enumerate(self.strings):
-            self.render_string(s+1, mode, frets, verbose, show_degrees)
+            self.render_string(s+1, mode, frets, verbose, show_degrees, string_note_limit)
         self.render_binding(frets, is_lower=True)
 
 

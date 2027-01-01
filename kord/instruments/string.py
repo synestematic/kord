@@ -103,6 +103,20 @@ class InstrumentString:
         self.frets = frets
         self.verbose = verbose
         self.show_degrees = show_degrees
+        self.string_note_limit = 0
+
+    def fret_notes(self, mode, frets, string_note_limit=0):
+        mode = mode or ChromaticScale(*self.tuning)
+        if not isinstance(string_note_limit, int) or string_note_limit < 0:
+            raise ValueError('string_note_limit must be a non-negative integer')
+        shown = 0
+        for note in mode.spell(note_count=frets + 1, start_note=self.tuning, yield_all=True):
+            if string_note_limit and shown >= string_note_limit:
+                yield None
+            else:
+                yield note
+                if note:
+                    shown += 1
 
     def __repr__(self):
         ''' prints string notes matching given key '''
@@ -110,14 +124,8 @@ class InstrumentString:
 
         mode = self.mode if self.mode else ChromaticScale(*self.tuning)
 
-        for f, note in enumerate(
-            mode.spell(
-                note_count=self.frets + 1,
-                start_note=self.tuning,
-                yield_all=True,
-            )
-        ):
-
+        notes = self.fret_notes(mode, self.frets, self.string_note_limit)
+        for f, note in enumerate(notes):
             fret_value = ''
             if note:
 

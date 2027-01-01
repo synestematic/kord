@@ -23,11 +23,11 @@ class AsciiInstrument(PluckedStringInstrument):
         margin = ' ' * (self.string_n_size + InstrumentString.NOTE_WIDTH)
         print(margin + '+' + ('-' * InstrumentString.NOTE_WIDTH + '+') * frets)
 
-    def render_string(self, s, mode, frets=12, verbose=1, show_degrees=False):
+    def render_string(self, s, mode, frets=12, verbose=1, show_degrees=False, string_note_limit=0):
         tuning = self.strings[s - 1].tuning
         mode = mode or ChromaticScale(*tuning)
         cells = []
-        for note in mode.spell(note_count=frets + 1, start_note=tuning, yield_all=True):
+        for note in self.strings[s - 1].fret_notes(mode, frets, string_note_limit):
             label = ''
             if note and show_degrees:
                 for degree in mode.allowed_degrees():
