@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="kord",
-    version="5.8",
+    version="5.9",
     author="Federico Rizzo",
     author_email="synestem@ticATgmail.com",
     description='programming framework for developing music applications',
