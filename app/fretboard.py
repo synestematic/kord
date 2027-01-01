@@ -171,7 +171,16 @@ def parse_arguments():
         action='store_true'
     )
 
+    parser.add_argument(
+        '--string-note-limit',
+        help='maximum matching notes per string, starting at the open string (0 = unlimited)',
+        type=int,
+        default=0,
+    )
+
     args = parser.parse_args()
+    if args.string_note_limit < 0:
+        parser.error('--string-note-limit must be non-negative')
 
     # some args require extra validation than what argparse can offer, let's do that here...
     try:
@@ -264,6 +273,7 @@ def run(args):
         frets=args.frets,
         verbose=args.verbosity,
         show_degrees=args.degrees,
+        string_note_limit=args.string_note_limit,
     )
 
     if args.verbosity:
